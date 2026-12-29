@@ -22,31 +22,14 @@ summary:after{content:"+";font-size:22px}details[open] summary:after{content:"�
 [hidden]{display:none!important}
 @media print{#metrics{display:none}}
 </style>
-<main><header><span>◉　El Niño</span><small>Prototipo · Datos ficticios</small></header>
-<button class="primary" id="metrics" onclick="show(3)">Ver métricas · 5 bloques</button><nav><button onclick="show(0)">Carga</button><button onclick="show(1)">A · Nacional</button><button onclick="show(2)">B · Incendios</button></nav>
-<article id="sheet"></article><footer><button onclick="values=[16,6,2];show(mode)">↺ Restablecer</button><a id="download">PDF de ejemplo ↓</a><button id="printBtn" onclick="print()">Imprimir vista</button></footer></main>
-<script src="metrics.js"></script><script>
-let values=[16,6,2],mode=0
-const labels=['Extinguidos','Controlados','En combate'],colors=['#09836f','#e8a127','#dd5037']
-const art='<svg viewBox="0 0 250 220" aria-hidden="true"><circle cx="176" cy="99" r="67" fill="#ffaf65"/>'+Array.from({length:12},(_,i)=>'<path d="M0 '+(153+i*9)+' q70 -65 140 -25 t130 -12" fill="none" stroke="#103e45" stroke-width="10"/><path d="M0 '+(153+i*9)+' q70 -65 140 -25 t130 -12" fill="none" stroke="#68cbb7" stroke-width="2"/>').join('')+'</svg>'
-function show(m){
-if(mode===0&&m&&document.querySelector("form")){if(!document.querySelector("form").reportValidity())return;values=read()}mode=m
-document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',m===i))
-download.hidden=printBtn.hidden=!m
-download.href=m===1?'nacional.pdf':'incendios.pdf'
-sheet.className=m===2?'poster':''
-metrics.textContent=m===3?'Métricas · Panorama nacional':'Ver métricas · 5 bloques'
-if(m===3){download.hidden=printBtn.hidden=true;renderMetrics();return}
-let total=values.reduce((a,b)=>a+b,0), fire=values[2],status=fire>5?'Crítico':fire?'Atención':'Sin combate activo'
-let bar='<div class="bar">'+values.map((v,i)=>'<i style="--c:'+colors[i]+';width:'+100*v/(total||1)+'%"></i>').join('')+'</div>'
-let keys=labels.map((l,i)=>'<div class="key" style="--c:'+colors[i]+'"><b class="big">'+values[i]+'</b>'+l+'</div>').join('')
-let hero='<div class="hero">'+art+'<div class="tag">Venezuela · Semana 03</div>'
-let stamp='<div class="stamp">SIMULACIÓN · DATOS FICTICIOS · SIN VALIDEZ OFICIAL</div>'
-sheet.innerHTML= !m ? hero+'<h1>Incendios forestales</h1><p>Bomberos forestales · Corte semanal</p></div><section><h2>¿Cómo cerró la semana?</h2><p>Cuenta cada incendio una sola vez según su estado al cierre.</p><form oninput="sumUp()" onsubmit="event.preventDefault();values=read();show(2)">'+labels.map((l,i)=>'<label class="row">'+l+'<input required type="number" inputmode="numeric" min="0" max="99999" value="'+values[i]+'"></label>').join('')+'<div class="row"><b>Total atendidos</b><b class="big" id="sum" aria-live="polite">'+total+'</b></div><button class="primary">Ver balance →</button></form></section><div class="notice">Prueba con otras cifras. Los cambios solo duran mientras esta página esté abierta.</div>':
-(m===1?hero+'<h1>El Niño activo fuerte</h1><p>Calor intenso en ciudades y lluvias por debajo de lo normal.</p></div><section><div class="grid">'+[['Lluvia','52 %','de lo normal'],['Índice de calor','43 °C','en ciudades'],['Cota de Guri','251 m','sobre el mar']].map(x=>'<div class="tile">'+x[0]+'<b class="big">'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></section><section><h2>Situación nacional</h2>'+['Clima','Agua y energía','Ambiente e incendios','Ciudades y salud','Respuesta y población'].map((l,i)=>'<div class="row">'+l+([0,3].includes(i)||i===2&&fire>5?'<span class="hot">Crítico</span>':'<span class="warn">Atención</span>')+'</div>').join('')+'</section><section><h2>'+total+' incendios atendidos</h2>'+bar+'<div class="grid">'+keys+'</div></section><div class="notice"><b>Próximas semanas</b><br>Se esperan menos lluvias de lo habitual en el centro y occidente.</div>':
-hero+'<h1>Incendios forestales</h1><div class="giant">'+total+'</div><p>incendios atendidos</p></div><section><div class="row"><b>Balance al cierre</b><span class="'+(fire>5?'hot':fire?'warn':'ok')+'">'+status+'</span></div>'+bar+labels.map((l,i)=>'<div class="row"><span class="key" style="--c:'+colors[i]+'">'+l+'</span><b>'+values[i]+'</b></div>').join('')+'</section><div class="notice"><b>'+(!total?'Sin incendios atendidos':values[0]+" de "+total+" incendios extinguidos")+'</b><br>Los controlados ya no avanzan, pero aún requieren trabajo para apagarlos.</div>')+stamp
-}
-function read(){return [...document.querySelectorAll('input')].map(x=>x.valueAsNumber)}
-function sumUp(){sum.textContent=document.querySelector('form').matches(':valid')?read().reduce((a,b)=>a+b,0):'—'}
-show(location.hash==='#metricas'?3:1)
-</script></html>
+<style>
+body{background:#eef4f1;color:#153d39}main{max-width:900px}header{color:#104e48}header b{letter-spacing:2px}select{font:inherit;padding:11px;border:1px solid #abcac0;background:white;color:inherit;border-radius:12px;max-width:100%}#role{width:100%;margin:5px 0 14px;font-weight:bold}nav{flex-wrap:wrap}nav button{white-space:nowrap}button{cursor:pointer}.hero{background:#104e48}.hero svg{max-width:27%;opacity:.78}.hero h1{max-width:80%;font-size:32px}.hero p{font-size:16px}.tag{color:#c5ed9b}.tile{padding:14px}.tile b{display:block;font-size:24px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cards button{text-align:left;border:1px solid #d5e3df;display:flex;flex-direction:column;align-items:start;gap:6px}.cards small{font-weight:400}.cards button:after{content:"Abrir vista →";color:#096854;margin-top:auto;font-size:14px}.row>span:first-child{flex:1}.row small,.cards small{display:block;color:#526b66}.row input{width:116px;font-size:18px}.row select{max-width:50%}fieldset{border:0;padding:0;margin:16px 0;min-width:0}.checks{display:flex;flex-wrap:wrap;gap:6px}.checks label{font-weight:400;border:1px solid #d4e3dd;padding:8px;border-radius:9px}.checks input{width:auto;accent-color:#106354}.checks label:has(:checked){background:#def4e9;border-color:#197267}summary{font-weight:bold}summary small{font-weight:400}a{color:#096854}.sub{color:#526b66;font-size:14px;font-weight:400}.notice{padding:14px 24px}.back{margin:0 0 8px}footer{justify-content:center}section{padding:22px 28px}section+section{padding-top:0}.pill{border-radius:14px;padding:3px 9px;background:#eef3f2;font-size:14px}.hero+.grid{padding:20px}.report .row{padding:9px 0}.report h2{margin:14px 0 6px}.report p{margin-bottom:5px}.report .hero{padding:22px}.report section{padding:10px 24px}.report .hero p{margin:0}.report .row b{font-size:16px}
+@media(max-width:620px){section{padding:16px}.cards{grid-template-columns:1fr}.hero h1{font-size:26px}.hero svg{right:-10px}.grid{grid-template-columns:1fr}.tile{display:flex;align-items:center;justify-content:space-between;font-size:15px}.tile b{font-size:19px}.row{flex-wrap:wrap}.row select{max-width:100%}nav{display:grid;grid-template-columns:1fr 1fr}.hero p{max-width:95%}.report .row b{font-size:14px}footer a{padding:5px}}
+@media print{#controls,button,footer,header,.back{display:none!important}body{background:white}main{padding:0}.report{font-size:15px}.report .row{padding:7px 0}.report .hero h1{font-size:28px}}
+</style>
+<main><header><b>SIGRAT　/　El Niño</b><small>Demo · Datos ficticios</small></header>
+<div id="controls"><label for="role" class="sub">Simular la vista de</label><select id="role"></select><nav></nav></div>
+<article id="sheet"></article>
+<footer><a href="propuesta.pdf">Propuesta y guía de carga ↗</a><button onclick="location.reload()">Restablecer ejemplo</button></footer>
+</main>
+<script src="demo.js"></script>
