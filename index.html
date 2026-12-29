@@ -27,9 +27,9 @@ body{background:#eef4f1;color:#153d39}main{max-width:900px}header{color:#104e48}
 @media(max-width:620px){section{padding:16px}.cards{grid-template-columns:1fr}.hero h1{font-size:26px}.hero svg{right:-10px}.grid{grid-template-columns:1fr}.tile{display:flex;align-items:center;justify-content:space-between;font-size:15px}.tile b{font-size:19px}.row{flex-wrap:wrap}.row select{max-width:100%}nav{display:grid;grid-template-columns:1fr 1fr}.hero p{max-width:95%}.report .row b{font-size:14px}footer a{padding:5px}}
 @media print{#controls,button,footer,header,.back{display:none!important}body{background:white}main{padding:0}.report{font-size:15px}.report .row{padding:7px 0}.report .hero h1{font-size:28px}}
 </style>
-<main><header><b>SIGRAT　/　El Niño</b><small>Demo · Datos ficticios</small></header>
-<div id="controls"><label for="role" class="sub">Simular la vista de</label><select id="role"></select><nav></nav></div>
+<link rel="stylesheet" href="atlas.css?v=4"><main><header><b>SIGRAT　/　El Niño</b><small>Demo · Datos ficticios</small></header>
+<div id="controls"><label for="role" class="sub">Simular la vista de</label><select aria-label="Simular la vista de" id="role"></select><nav></nav></div>
 <article id="sheet"></article>
-<footer><a href="propuesta.pdf">Propuesta y guía de carga ↗</a><button onclick="location.reload()">Restablecer ejemplo</button></footer>
+<footer><a href="propuesta.pdf?v=4">Propuesta y guía de carga ↗</a><button onclick="location.reload()">Restablecer ejemplo</button></footer>
 </main>
-<script src="demo.js"></script>
+<script src="geografia.js"></script><script src="atlas.js?v=4"></script><script src="demo.js?v=4"></script>

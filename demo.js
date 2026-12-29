@@ -65,11 +65,11 @@ function directory(){
 function overview(){
  const count=blocks.filter((_,i)=>group(i).n===2).length
  return hero('El Niño · '+fmt(by('phase')),count+' de 5 bloques en nivel crítico. '+status.filter(s=>s==='Reportado').length+' de 9 reportes completos.')+
- '<section><h2>Panorama nacional</h2>'+blocks.map((_,i)=>'<button style="width:100%;text-align:left" class="row" onclick="page(2,'+i+')">'+group(i).summary+' ›</button>').join('')+
+ atlasPanel()+nationalCards()+'<section><h2>Panorama nacional</h2>'+blocks.map((_,i)=>'<button style="width:100%;text-align:left" class="row" onclick="page(2,'+i+')">'+group(i).summary+' ›</button>').join('')+
  '<button class="primary" onclick="page(2)">Ver métricas</button></section>'+directory()
 }
 function metrics(open){
- return hero('Métricas semanales','Semana anterior y actual · Umbrales referenciales')+'<section>'+blocks.map((name,i)=>{
+ return hero('Métricas semanales','Semana anterior y actual · Umbrales referenciales')+atlasPanel()+nationalCards()+'<section>'+blocks.map((name,i)=>{
  const g=group(i)
  return '<details '+(i===open?'open':'')+'><summary>'+g.summary+'</summary>'+g.list.map(f=>'<div class="metric"><div class="row"><b>'+f.label+'</b>'+badge(level(f))+'</div>'+[f.old,f.value].map((v,j)=>'<div class="compare"><span>'+(j?'Actual':'Anterior')+'</span><div>'+(!f.options&&v!==null&&Math.min(f.old,f.value)>=0?'<i style="width:'+100*v/Math.max(f.old,f.value,1)+'%"></i>':'')+'</div><strong>'+fmt(f,v)+'</strong></div>').join('')+'<small>'+agencies[f.owner][0]+' · '+outlook[f.forecast]+'</small></div>').join('')+'</details>'
  }).join('')+'</section>'+response()
@@ -79,8 +79,7 @@ function response(){
 }
 function bulletin(){
  return hero('El Niño · '+fmt(by('phase')),'Boletín semanal nacional · Simulación')+
- '<section><h2>¿Qué cambió?</h2>'+blocks.map((_,i)=>{const g=group(i),f=g.list[0];return '<div class="row">'+g.summary+'<small>'+(g.n>=0?'Antes · '+fmt(f,f.old):'')+'</small></div>'}).join('')+
- '<h2>Vigilancia territorial</h2><p>'+(by('watch').value===null?'Sin dato':watched.join(' · ')||'Sin entidades bajo vigilancia')+'</p>'+
+ reportMap()+'<section><h2>¿Qué cambió?</h2>'+blocks.map((_,i)=>{const g=group(i),f=g.list[0];return '<div class="row">'+g.summary+'<small>'+(g.n>=0?'Antes · '+fmt(f,f.old):'')+'</small></div>'}).join('')+
  '<p>Incendios atendidos · '+total('out','control','fight')+'　|　Avisos recibidos · '+total('calls','ven')+'</p>'+
  '<h2>Próximas 2 a 4 semanas · INAMEH</h2><p>Lluvias · '+outlook[by('rain').forecast]+'　 Temperatura · '+outlook[by('temp').forecast]+'</p>'+
  '<h2>Acciones reportadas</h2><p>'+actions.map((a,i)=>status[i]==='Reportado'&&a!=='Sin acciones'?agencies[i][0]+' · '+a:'').filter(Boolean).join('<br>')+'</p></section>'+
@@ -117,12 +116,13 @@ function form(i){
  }
 }
 function openRole(i){role.value=i+1;role.onchange()}
-role.onchange=()=>{if(+role.value===0)return page(0);nav.hidden=true;sheet.className='';form(+role.value-1);window.scrollTo(0,0)}
+role.onchange=()=>{stopPlay();if(+role.value===0)return page(0);nav.hidden=true;sheet.className='';form(+role.value-1);window.scrollTo(0,0)}
 function page(n,open=0){
- nav.hidden=false
+ stopPlay();nav.hidden=false
  nav.innerHTML=['Panorama','Instituciones','Métricas','Boletín'].map((t,i)=>'<button onclick="page('+i+')" aria-pressed="'+(n===i)+'">'+t+'</button>').join('')
  sheet.className=n===3?'report':''
  sheet.innerHTML=[overview,()=>hero('Instituciones','Consulta las nueve cargas propuestas.')+directory(),()=>metrics(open),bulletin][n]()
+ if(n===0||n===2)drawAtlas()
  window.scrollTo(0,0)
 }
 page(location.hash==='#metricas'?2:location.hash==='#instituciones'?1:0)
