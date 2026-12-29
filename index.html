@@ -3,11 +3,29 @@
 *{box-sizing:border-box}body{margin:0;background:#eef3f2;color:#133b40;font:17px/1.4 Lato,Arial,sans-serif}main{max-width:790px;margin:auto;padding:20px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:900;margin-bottom:18px}small,footer{font-size:14px}nav{background:#dce8e6;border-radius:16px;padding:5px;gap:3px;margin-bottom:18px}button,a{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:none;background:none;padding:12px;border-radius:12px;text-align:center}nav button{flex:1}button:hover,a:hover{background:#c4e4da}button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #16363018}article{border-radius:24px;background:white;overflow:hidden}section,.hero{padding:28px 34px}.hero{color:white;background:#103e45;position:relative;isolation:isolate}.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}h1,h2,p{margin:0}h1{font-size:40px;line-height:1.1;letter-spacing:-1px;margin:12px 0}h2{font-size:21px;margin-bottom:12px}.tag{font-size:13px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:#97ead1}.row{padding:13px 0;border-bottom:1px solid #dae5e4}.row:last-child{border:0}input{font:700 23px Lato,Arial;width:94px;text-align:center;border:1px solid #9bb6b3;border-radius:12px;padding:10px;color:inherit}b{font-weight:900}.primary{background:#096854;color:white;width:100%;margin-top:18px}.primary:hover{background:#105449}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{padding:16px;background:#edf5f3;border-radius:15px}.big{display:block;font-size:34px;letter-spacing:-1px;font-weight:900}.bar{height:17px;display:flex;overflow:hidden;border-radius:20px;margin:17px 0 10px;background:#e9eeed}.bar i{background:var(--c)}.key{border-left:4px solid var(--c);padding-left:9px}.notice{background:#e0f5ed;padding:18px 34px}.hot,.warn,.ok{font-size:14px;font-weight:bold;padding:4px 12px;border-radius:18px;background:#ffe4dc;color:#942e20}.warn{background:#fff0cd;color:#805000}.ok{background:#d7f4e7;color:#075444}footer{padding:16px 0;flex-wrap:wrap}.poster{max-width:540px;margin:auto}.poster .hero svg{height:62%}.poster .hero{padding-top:38px;padding-bottom:42px}.giant{font-size:98px;font-weight:900;line-height:1.1;letter-spacing:-4px}.poster .row b{font-size:30px}.poster section{padding-block:20px}.stamp{text-align:center;padding:13px;font-size:12px;letter-spacing:1px;font-weight:900}.hero p{max-width:75%}label{font-weight:700}section+section{padding-top:0}
 @media(max-width:600px){body{font-size:15px}main{padding:12px}section,.hero,.notice{padding:20px}section+section{padding-top:0}nav button{padding:11px 3px;font-size:14px}h1{font-size:31px}.hero svg{opacity:.35;right:-65px;max-width:55%}.tile{padding:9px}.grid{gap:5px;font-size:13px}.big{font-size:22px}.grid small{font-size:12px}.key{padding-left:4px}.stamp{letter-spacing:0}footer{justify-content:center}}
 @page{size:210mm 297mm;margin:0}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header,nav,footer{display:none}main{padding:24px}article{break-inside:avoid}}
+
+#metrics{margin:0 0 12px;background:#104e48;color:white}
+#metrics:hover{background:#197267}
+details{border-bottom:1px solid #cbded9;padding:6px 0}
+summary{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;font-weight:900}
+summary span:first-child{flex:1}
+summary small{display:block;font-weight:400;color:#526b66;margin-top:4px}
+summary:after{content:"+";font-size:22px}details[open] summary:after{content:"−"}
+.metric{background:#f1f6f4;padding:10px 14px;border-radius:12px;margin-bottom:8px}
+.metric .row{padding:0 0 8px;border:0;font-size:15px}
+.metric .row span{font-size:13px}
+.compare{display:grid;grid-template-columns:65px 1fr auto;gap:10px;align-items:center;font-size:14px;color:#486560}
+.compare strong{min-width:85px;text-align:right}
+.compare i{display:block;height:8px;background:#98b9b1;border-radius:5px}
+.compare:last-child i{background:#197267}
+.compare:last-child{font-weight:800;color:#104e48}
+[hidden]{display:none!important}
+@media print{#metrics{display:none}}
 </style>
 <main><header><span>◉　El Niño</span><small>Prototipo · Datos ficticios</small></header>
-<nav><button onclick="show(0)">Carga</button><button onclick="show(1)">A · Nacional</button><button onclick="show(2)">B · Incendios</button></nav>
+<button class="primary" id="metrics" onclick="show(3)">Ver métricas · 5 bloques</button><nav><button onclick="show(0)">Carga</button><button onclick="show(1)">A · Nacional</button><button onclick="show(2)">B · Incendios</button></nav>
 <article id="sheet"></article><footer><button onclick="values=[16,6,2];show(mode)">↺ Restablecer</button><a id="download">PDF de ejemplo ↓</a><button id="printBtn" onclick="print()">Imprimir vista</button></footer></main>
-<script>
+<script src="metrics.js"></script><script>
 let values=[16,6,2],mode=0
 const labels=['Extinguidos','Controlados','En combate'],colors=['#09836f','#e8a127','#dd5037']
 const art='<svg viewBox="0 0 250 220" aria-hidden="true"><circle cx="176" cy="99" r="67" fill="#ffaf65"/>'+Array.from({length:12},(_,i)=>'<path d="M0 '+(153+i*9)+' q70 -65 140 -25 t130 -12" fill="none" stroke="#103e45" stroke-width="10"/><path d="M0 '+(153+i*9)+' q70 -65 140 -25 t130 -12" fill="none" stroke="#68cbb7" stroke-width="2"/>').join('')+'</svg>'
@@ -17,6 +35,8 @@ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pres
 download.hidden=printBtn.hidden=!m
 download.href=m===1?'nacional.pdf':'incendios.pdf'
 sheet.className=m===2?'poster':''
+metrics.textContent=m===3?'Métricas · Panorama nacional':'Ver métricas · 5 bloques'
+if(m===3){download.hidden=printBtn.hidden=true;renderMetrics();return}
 let total=values.reduce((a,b)=>a+b,0), fire=values[2],status=fire>5?'Crítico':fire?'Atención':'Sin combate activo'
 let bar='<div class="bar">'+values.map((v,i)=>'<i style="--c:'+colors[i]+';width:'+100*v/(total||1)+'%"></i>').join('')+'</div>'
 let keys=labels.map((l,i)=>'<div class="key" style="--c:'+colors[i]+'"><b class="big">'+values[i]+'</b>'+l+'</div>').join('')
@@ -28,5 +48,5 @@ hero+'<h1>Incendios forestales</h1><div class="giant">'+total+'</div><p>incendio
 }
 function read(){return [...document.querySelectorAll('input')].map(x=>x.valueAsNumber)}
 function sumUp(){sum.textContent=document.querySelector('form').matches(':valid')?read().reduce((a,b)=>a+b,0):'—'}
-show(0)
+show(location.hash==='#metricas'?3:1)
 </script></html>
